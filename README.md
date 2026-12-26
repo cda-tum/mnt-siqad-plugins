@@ -23,6 +23,10 @@ and [_QuickSim_](https://www.cda.cit.tum.de/files/eda/2023_ieeenano_quicksim_phy
 Each of these is implemented on top of the [_fiction_](https://github.com/cda-tum/fiction) framework. This project makes the
 simulators available inside the [SiQAD](https://github.com/siqad/siqad) GUI.
 
+For _QuickExact_ and _ClusterComplete_, set `base_number` to `2` or `3` in the SiQAD problem file.
+Both plugins reject other values before simulation. _QuickSim_ always uses two charge states.
+The exported XML uses `state_count="3"` for compatibility with the SiQAD viewer.
+
 ### _ClusterComplete_
 
 _ClusterComplete_ is an exact simulator,
