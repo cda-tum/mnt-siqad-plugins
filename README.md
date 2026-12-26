@@ -1,27 +1,65 @@
-# _Munich Nanotech Toolkit (MNT)_ Plugins for SiQAD
-
-[![Ubuntu CI](https://img.shields.io/github/check-runs/cda-tum/mnt-siqad-plugins/main?nameFilter=%F0%9F%90%A7%20Ubuntu&label=Ubuntu&logo=ubuntu&style=flat-square)](https://github.com/cda-tum/mnt-siqad-plugins/actions/workflows/ci.yml)
-[![macOS CI](https://img.shields.io/github/check-runs/cda-tum/mnt-siqad-plugins/main?nameFilter=%F0%9F%8D%8E%20macOS&label=macOS&logo=apple&style=flat-square)](https://github.com/cda-tum/mnt-siqad-plugins/actions/workflows/ci.yml)
-[![Windows CI](https://img.shields.io/github/check-runs/cda-tum/mnt-siqad-plugins/main?nameFilter=%F0%9F%AA%9F%20Windows&label=Windows&logo=data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAyMyAyMyIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KIDxwYXRoIGQ9Ik0xIDFoMTB2MTBIMXoiIGZpbGw9IiNmMzUzMjUiLz4KIDxwYXRoIGQ9Ik0xMiAxaDEwdjEwSDEyeiIgZmlsbD0iIzgxYmMwNiIvPgogPHBhdGggZD0iTTEgMTJoMTB2MTBIMXoiIGZpbGw9IiMwNWE2ZjAiLz4KIDxwYXRoIGQ9Ik0xMiAxMmgxMHYxMEgxMnoiIGZpbGw9IiNmZmJhMDgiLz4KPC9zdmc+Cg==&style=flat-square)](https://github.com/cda-tum/mnt-siqad-plugins/actions/workflows/ci.yml)
-[![CodeQL](https://img.shields.io/github/check-runs/cda-tum/mnt-siqad-plugins/main?nameFilter=%F0%9F%93%9D%20CodeQL%20Analysis&label=CodeQL&logo=github&style=flat-square)](https://github.com/cda-tum/mnt-siqad-plugins/actions/workflows/ci.yml)
-[![IEEEXplore](https://img.shields.io/static/v1?label=IEEEXplore&message=ClusterComplete&color=informational&style=flat-square)](https://ieeexplore.ieee.org/document/11420323/)
-[![IEEEXplore](https://img.shields.io/static/v1?label=IEEEXplore&message=QuickSim&color=informational&style=flat-square)](https://ieeexplore.ieee.org/document/10231266)
-[![ACM](https://img.shields.io/static/v1?label=ACM&message=QuickExact&color=informational&style=flat-square)](https://dl.acm.org/doi/10.1109/ASP-DAC58780.2024.10473946)
+# _MNT SiQAD Plugins_ &ndash; Physical Simulation of Silicon Dangling Bonds
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/_static/mnt_light.svg" width="60%">
-    <img src="docs/_static/mnt_dark.svg" width="60%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cda-tum/mnt-siqad-plugins/main/docs/_static/mnt_light.svg" width="60%">
+    <img src="https://raw.githubusercontent.com/cda-tum/mnt-siqad-plugins/main/docs/_static/mnt_dark.svg" width="60%" alt="Munich Nanotech Toolkit logo">
   </picture>
 </p>
 
-This provides three Physical Simulators for _Silicon Dangling Bond (SiDB)_ Logic: [_ClusterComplete_](https://www.math.ru.nl/~bosma/Students/WillemLambooyMSc.pdf), [_QuickExact_](https://www.cda.cit.tum.de/files/eda/2024_aspdac_efficient_exact_simulation.pdf)
-and [_QuickSim_](https://www.cda.cit.tum.de/files/eda/2023_ieeenano_quicksim_physical_simulation.pdf).
+<p align="center">
+  <a href="https://github.com/cda-tum/mnt-siqad-plugins/releases"><picture><source media="(prefers-color-scheme: dark)"
+    srcset="https://img.shields.io/github/v/release/cda-tum/mnt-siqad-plugins?label=Release&amp;color=0071b8&amp;style=flat-square&amp;logo=github&amp;logoColor=f0f6fc&amp;labelColor=212830"><img
+    src="https://img.shields.io/github/v/release/cda-tum/mnt-siqad-plugins?label=Release&amp;color=0071b8&amp;style=flat-square&amp;logo=github&amp;logoColor=181717&amp;labelColor=e9eef4" alt="Latest MNT SiQAD Plugins release"></picture></a>
+  <a href="https://github.com/cda-tum/mnt-siqad-plugins/actions/workflows/ci.yml"><picture><source media="(prefers-color-scheme: dark)"
+    srcset="https://img.shields.io/github/actions/workflow/status/cda-tum/mnt-siqad-plugins/ci.yml?branch=main&amp;event=push&amp;label=CI&amp;style=flat-square&amp;logo=githubactions&amp;labelColor=212830"><img
+    src="https://img.shields.io/github/actions/workflow/status/cda-tum/mnt-siqad-plugins/ci.yml?branch=main&amp;event=push&amp;label=CI&amp;style=flat-square&amp;logo=githubactions&amp;labelColor=e9eef4" alt="CI status on main"></picture></a>
+  <a href="https://github.com/cda-tum/mnt-siqad-plugins/blob/main/LICENSE"><picture><source media="(prefers-color-scheme: dark)"
+    srcset="https://img.shields.io/github/license/cda-tum/mnt-siqad-plugins?label=License&amp;color=0071b8&amp;style=flat-square&amp;logo=opensourceinitiative&amp;labelColor=212830"><img
+    src="https://img.shields.io/github/license/cda-tum/mnt-siqad-plugins?label=License&amp;color=0071b8&amp;style=flat-square&amp;logo=opensourceinitiative&amp;labelColor=e9eef4" alt="MIT license"></picture></a>
+  <a href="https://ieeexplore.ieee.org/document/11420323/"><picture><source media="(prefers-color-scheme: dark)"
+    srcset="https://img.shields.io/static/v1?label=IEEE%20Xplore&amp;message=ClusterComplete&amp;color=0071b8&amp;style=flat-square&amp;labelColor=212830"><img
+    src="https://img.shields.io/static/v1?label=IEEE%20Xplore&amp;message=ClusterComplete&amp;color=0071b8&amp;style=flat-square&amp;labelColor=e9eef4" alt="ClusterComplete paper on IEEE Xplore"></picture></a>
+  <a href="https://dl.acm.org/doi/10.1109/ASP-DAC58780.2024.10473946"><picture><source media="(prefers-color-scheme: dark)"
+    srcset="https://img.shields.io/static/v1?label=ACM&amp;message=QuickExact&amp;color=0071b8&amp;style=flat-square&amp;labelColor=212830"><img
+    src="https://img.shields.io/static/v1?label=ACM&amp;message=QuickExact&amp;color=0071b8&amp;style=flat-square&amp;labelColor=e9eef4" alt="QuickExact paper on ACM"></picture></a>
+  <a href="https://ieeexplore.ieee.org/document/10231266"><picture><source media="(prefers-color-scheme: dark)"
+    srcset="https://img.shields.io/static/v1?label=IEEE%20Xplore&amp;message=QuickSim&amp;color=0071b8&amp;style=flat-square&amp;labelColor=212830"><img
+    src="https://img.shields.io/static/v1?label=IEEE%20Xplore&amp;message=QuickSim&amp;color=0071b8&amp;style=flat-square&amp;labelColor=e9eef4" alt="QuickSim paper on IEEE Xplore"></picture></a>
+</p>
 
-## General information:
+<p align="center">
+  <a href="https://github.com/cda-tum/mnt-siqad-plugins/actions/workflows/ci.yml"><picture><source media="(prefers-color-scheme: dark)"
+    srcset="https://img.shields.io/github/check-runs/cda-tum/mnt-siqad-plugins/main?nameFilter=%F0%9F%90%A7%20Ubuntu&amp;label=Ubuntu&amp;style=flat-square&amp;logo=ubuntu&amp;labelColor=212830"><img
+    src="https://img.shields.io/github/check-runs/cda-tum/mnt-siqad-plugins/main?nameFilter=%F0%9F%90%A7%20Ubuntu&amp;label=Ubuntu&amp;style=flat-square&amp;logo=ubuntu&amp;labelColor=e9eef4" alt="Ubuntu status on main"></picture></a>
+  <a href="https://github.com/cda-tum/mnt-siqad-plugins/actions/workflows/ci.yml"><picture><source media="(prefers-color-scheme: dark)"
+    srcset="https://img.shields.io/github/check-runs/cda-tum/mnt-siqad-plugins/main?nameFilter=%F0%9F%8D%8E%20macOS&amp;label=macOS&amp;style=flat-square&amp;logo=apple&amp;logoColor=f0f6fc&amp;labelColor=212830"><img
+    src="https://img.shields.io/github/check-runs/cda-tum/mnt-siqad-plugins/main?nameFilter=%F0%9F%8D%8E%20macOS&amp;label=macOS&amp;style=flat-square&amp;logo=apple&amp;logoColor=000000&amp;labelColor=e9eef4" alt="macOS status on main"></picture></a>
+  <a href="https://github.com/cda-tum/mnt-siqad-plugins/actions/workflows/ci.yml"><picture><source media="(prefers-color-scheme: dark)"
+    srcset="https://img.shields.io/github/check-runs/cda-tum/mnt-siqad-plugins/main?nameFilter=%F0%9F%AA%9F%20Windows&amp;label=Windows&amp;style=flat-square&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAyMyAyMyIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KIDxwYXRoIGQ9Ik0xIDFoMTB2MTBIMXoiIGZpbGw9IiNmMzUzMjUiLz4KIDxwYXRoIGQ9Ik0xMiAxaDEwdjEwSDEyeiIgZmlsbD0iIzgxYmMwNiIvPgogPHBhdGggZD0iTTEgMTJoMTB2MTBIMXoiIGZpbGw9IiMwNWE2ZjAiLz4KIDxwYXRoIGQ9Ik0xMiAxMmgxMHYxMEgxMnoiIGZpbGw9IiNmZmJhMDgiLz4KPC9zdmc%2BCg%3D%3D&amp;labelColor=212830"><img
+    src="https://img.shields.io/github/check-runs/cda-tum/mnt-siqad-plugins/main?nameFilter=%F0%9F%AA%9F%20Windows&amp;label=Windows&amp;style=flat-square&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAyMyAyMyIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KIDxwYXRoIGQ9Ik0xIDFoMTB2MTBIMXoiIGZpbGw9IiNmMzUzMjUiLz4KIDxwYXRoIGQ9Ik0xMiAxaDEwdjEwSDEyeiIgZmlsbD0iIzgxYmMwNiIvPgogPHBhdGggZD0iTTEgMTJoMTB2MTBIMXoiIGZpbGw9IiMwNWE2ZjAiLz4KIDxwYXRoIGQ9Ik0xMiAxMmgxMHYxMEgxMnoiIGZpbGw9IiNmZmJhMDgiLz4KPC9zdmc%2BCg%3D%3D&amp;labelColor=e9eef4" alt="Windows status on main"></picture></a>
+  <a href="https://github.com/cda-tum/mnt-siqad-plugins/actions/workflows/ci.yml"><picture><source media="(prefers-color-scheme: dark)"
+    srcset="https://img.shields.io/github/check-runs/cda-tum/mnt-siqad-plugins/main?nameFilter=%F0%9F%93%9D%20CodeQL%20Analysis&amp;label=CodeQL&amp;style=flat-square&amp;logo=github&amp;logoColor=f0f6fc&amp;labelColor=212830"><img
+    src="https://img.shields.io/github/check-runs/cda-tum/mnt-siqad-plugins/main?nameFilter=%F0%9F%93%9D%20CodeQL%20Analysis&amp;label=CodeQL&amp;style=flat-square&amp;logo=github&amp;logoColor=181717&amp;labelColor=e9eef4" alt="CodeQL status on main"></picture></a>
+</p>
 
-Each of these is implemented on top of the [_fiction_](https://github.com/cda-tum/fiction) framework. This project makes the
-simulators available inside the [SiQAD](https://github.com/siqad/siqad) GUI.
+The _Munich Nanotech Toolkit_ (_MNT_) brings three silicon dangling bond (SiDB) simulators from
+[_fiction_](https://github.com/cda-tum/fiction) to the [SiQAD](https://github.com/siqad/siqad) GUI.
+Use [_ClusterComplete_](https://www.math.ru.nl/~bosma/Students/WillemLambooyMSc.pdf) or
+[_QuickExact_](https://www.cda.cit.tum.de/files/eda/2024_aspdac_efficient_exact_simulation.pdf)
+to find all physically valid charge configurations.
+Use [_QuickSim_](https://www.cda.cit.tum.de/files/eda/2023_ieeenano_quicksim_physical_simulation.pdf)
+to estimate the ground state.
+
+## Start with your task
+
+| Task                             | Start here                                                                                     |
+| -------------------------------- | ---------------------------------------------------------------------------------------------- |
+| 💻 **Build the plugins**         | [Check the prerequisites](#quick-start) and [build all three engines](#building-the-plugins).  |
+| ⚛️ **Run a simulation in SiQAD** | [Install the plugins](#installing-the-plugins-in-siqad) and [choose a simulator](#simulators). |
+| 🧪 **Check a build**             | [Run the tests](#running-the-tests).                                                           |
+
+## Simulators
 
 ### _ClusterComplete_
 
@@ -68,50 +106,58 @@ layout.
 
 All you need is a `git` client, CMake 3.23 or newer, the [`Boost`](https://www.boost.org/) libraries, and a C++20 compiler.
 
-### Building the Plugins
+Use Boost 1.70 or newer. On Ubuntu, install `libboost-all-dev` and `libtbb-dev`. On macOS, use `brew install boost`.
+If CMake cannot find Boost, add `-DCMAKE_PREFIX_PATH=/path/to/boost` to the configure command.
 
-> Clone the repository:
+### Building the plugins
+
+CMake fetches the pinned revisions of _fiction_ and SiQADConn during configuration. After pulling changes,
+rerun the configure command to pick up any new revisions.
 
 ```bash
 git clone https://github.com/cda-tum/mnt-siqad-plugins.git
+cd mnt-siqad-plugins
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release --parallel
 ```
 
-> Inside the newly cloned `mnt-siqad-plugins` folder, trigger the build process:
+Run the remaining commands from the repository root. To use a local _fiction_ checkout, add
+`-DFETCHCONTENT_SOURCE_DIR_FICTION=/path/to/fiction` to the configure command.
+
+### Installing the plugins in SiQAD
+
+Replace `/path/to/SiQAD/plugins` with the absolute path to the `plugins` directory of your SiQAD installation.
+Install from `build/plugins` to copy only the engines and their supporting files.
 
 ```bash
-cmake . -B build
-cd build
-cmake --build . -j4  # replace "4" with the number of CPU cores you want to use for the build process
+cmake -S . -B build -DSIQAD_PLUGINS_ROOT="/path/to/SiQAD/plugins"
+cmake --install build/plugins --config Release
 ```
 
-The fiction revision is fixed by the project and updates when an existing build tree is reconfigured.
-To build against a local fiction checkout, pass `-DFETCHCONTENT_SOURCE_DIR_FICTION=/path/to/fiction` to CMake.
+CMake creates a directory for each engine (`clustercomplete`, `quickexact`, and `quicksim`) with its executable,
+`.physeng` file, and `logo-mnt.png`. Restart SiQAD and check that all three engines appear in the engine list.
 
-#### Building a faster _ClusterComplete_ binary
+### Running the tests
 
-> _ClusterComplete_ can be made significantly faster by passing `-DFICTION_ENABLE_JEMALLOC=ON`, i.e.:
+Tests are off by default. Enable them to fetch Catch2 and build the test suite.
 
 ```bash
-cmake . -B build -DFICTION_ENABLE_JEMALLOC=ON
-cd build
-cmake --build . -j4
+cmake -S . -B build -DMNT_SIQAD_PLUGINS_TEST=ON
+cmake --build build --config Release --parallel
+ctest --test-dir build -C Release --output-on-failure
 ```
 
-> **NB:** This CMake option should not be passed when building _QuickSim_ as it has an adverse effect on the runtime for this plugin.
-> Find more information in [the fiction jemalloc documentation](https://fiction.readthedocs.io/en/latest/getting_started.html#usage-of-jemalloc).
+### Building _ClusterComplete_ with jemalloc
 
-### Using _ClusterComplete_, _QuickExact_ and _QuickSim_ in the SiQAD GUI
+[jemalloc](https://fiction.readthedocs.io/en/latest/getting_started.html#usage-of-jemalloc) can speed up
+_ClusterComplete_ but slow down _QuickSim_. Use a separate build directory and build only `clustercomplete`.
+On Linux and macOS, the automatic jemalloc build needs Bash, Autoconf, and Make.
+On Windows, install jemalloc before configuring.
 
-Make sure you have [SiQAD](https://github.com/siqad/siqad) installed and the plugins compiled.
-
-Navigate to `<PATH-TO-SIQAD>/plugins/` and create new folders named `clustercomplete`, `quicksim` and `quickexact`.
-
-Move the `clustercomplete`, `quicksim` and `quickexact` binaries from the `mnt-siqad-plugins/build/plugins/` directory,
-along with their respective `.physeng` and `logo-mnt.png` files from the neighboring
-`mnt-siqad-plugins/build/plugins/<plugin-name>-files/` directory, to the newly created `siqad/plugins/quicksim/` and
-`siqad/plugins/quickexact/` directories. Once completed, restart SiQAD.
-
-_ClusterComplete_, _QuickExact_ and _QuickSim_ are now available in the engine list.
+```bash
+cmake -S . -B cmake-build-jemalloc -DCMAKE_BUILD_TYPE=Release -DFICTION_ENABLE_JEMALLOC=ON
+cmake --build cmake-build-jemalloc --config Release --target clustercomplete --parallel
+```
 
 ## References
 
