@@ -51,13 +51,7 @@ to find all physically valid charge configurations.
 Use [_QuickSim_](https://www.cda.cit.tum.de/files/eda/2023_ieeenano_quicksim_physical_simulation.pdf)
 to estimate the ground state.
 
-## Start with your task
-
-| Task                             | Start here                                                                                     |
-| -------------------------------- | ---------------------------------------------------------------------------------------------- |
-| 💻 **Build the plugins**         | [Check the prerequisites](#quick-start) and [build all three engines](#building-the-plugins).  |
-| ⚛️ **Run a simulation in SiQAD** | [Install the plugins](#installing-the-plugins-in-siqad) and [choose a simulator](#simulators). |
-| 🧪 **Check a build**             | [Run the tests](#running-the-tests).                                                           |
+[Build and install the plugins](#quick-start).
 
 ## Simulators
 
