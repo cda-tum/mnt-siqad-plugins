@@ -13,4 +13,4 @@ target_include_directories(mnt-siqad-plugins-siqadconn SYSTEM
                            PUBLIC "${siqadconn_BINARY_DIR}")
 target_link_libraries(mnt-siqad-plugins-siqadconn PUBLIC Boost::boost)
 target_link_libraries(mnt-siqad-plugins-dependencies
-                      INTERFACE libfiction mnt-siqad-plugins-siqadconn)
+                      INTERFACE fiction::libfiction mnt-siqad-plugins-siqadconn)

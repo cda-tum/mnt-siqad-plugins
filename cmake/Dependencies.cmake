@@ -1,19 +1,9 @@
 include(FetchContent)
 
-# fiction, siqadconn, and Catch2 used to be checked out as git submodules, each
-# pinned to a fixed commit. FetchContent replaces that: each is still pinned to
-# the exact same kind of reference (a commit or a tag), just resolved by CMake
-# at configure time instead of by `git submodule update`, so plain `git clone`
-# (no `--recursive`) is enough to build this project.
-#
-# fiction and siqadconn have no meaningful release cadence we track today (the
-# submodule pins were arbitrary points on their default branch), so they stay
-# pinned to a branch-head commit SHA via a `<DEP>_REV` variable, updated by
-# Renovate's git-refs datasource. Catch2 does publish clean semver tags, so it
-# is pinned to a release commit, with its version in a comment.
-
-# fiction
-set(FICTION_REV 9f9b072566737665184578de7567e0fbb3af4dd8)
+# Pin fiction and Catch2 to release commits. Renovate tracks their versions in
+# the comments next to the commit IDs. SiQADConn follows master.
+set(FICTION_REV 4a73e973782f795f67a383b697ec0faf7a720cc6 # v0.9.0
+)
 set(FICTION_ALGLIB
     ON
     CACHE BOOL "" FORCE) # Enable ALGLIB by default to support ClusterComplete

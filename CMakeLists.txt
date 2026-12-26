@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.23...4.2)
+cmake_minimum_required(VERSION 3.26...4.2)
 
 # fiction requires C++20.
 if(NOT DEFINED CMAKE_CXX_STANDARD)
