@@ -126,6 +126,7 @@ Run the remaining commands from the repository root. To use a local _fiction_ ch
 
 ### Installing the plugins in SiQAD
 
+[Build the plugins](#building-the-plugins) first. Run the following commands from the repository root.
 Replace `/path/to/SiQAD/plugins` with the absolute path to the `plugins` directory of your SiQAD installation.
 Install from `build/plugins` to copy only the engines and their supporting files.
 
@@ -158,6 +159,11 @@ On Windows, install jemalloc before configuring.
 cmake -S . -B cmake-build-jemalloc -DCMAKE_BUILD_TYPE=Release -DFICTION_ENABLE_JEMALLOC=ON
 cmake --build cmake-build-jemalloc --config Release --target clustercomplete --parallel
 ```
+
+To use this build in SiQAD, [install the three plugins](#installing-the-plugins-in-siqad) first and close SiQAD.
+Copy `clustercomplete` (`clustercomplete.exe` on Windows) from `cmake-build-jemalloc/plugins/` into
+`/path/to/SiQAD/plugins/clustercomplete/`, replacing only the executable. For multi-config generators such as
+Visual Studio, copy it from `cmake-build-jemalloc/plugins/Release/` instead. Restart SiQAD.
 
 ## References
 
