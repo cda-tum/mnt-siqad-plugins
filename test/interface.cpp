@@ -2,6 +2,7 @@
 // Created by Jan Drewniok on 31.01.23.
 //
 
+#include <catch2/catch_message.hpp>
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/matchers/catch_matchers.hpp>
 #include <catch2/matchers/catch_matchers_floating_point.hpp>
@@ -86,6 +87,7 @@ TEST_CASE("Test if reading, simulating, and creating a result-file works for Qui
     const auto quicksim_params = sim_interface.get_quicksim_params();
 
     CHECK_THAT(quicksim_params.sim_params.lambda_tf, Catch::Matchers::WithinAbs(5, fiction::utils::math::ERROR_MARGIN));
+    CHECK(quicksim_params.sim_params.base == 2);
     CHECK(quicksim_params.sim_params.epsilon_r == 5.6);
     CHECK(quicksim_params.sim_params.mu_minus == -.25);
     CHECK(quicksim_params.iteration_steps == 70);
@@ -94,6 +96,7 @@ TEST_CASE("Test if reading, simulating, and creating a result-file works for Qui
 
     REQUIRE(sim_interface.run_simulation() == 0);
     REQUIRE(!sim_interface.get_simulation_results().charge_distributions.empty());
+    CHECK(sim_interface.get_simulation_results().sim_params.base == 2);
 
     CHECK(sim_interface.get_simulation_results().lyt.get_dot_tag({60, 23, 0}) == fiction::sidb::dot_tag::NORMAL);
     CHECK(sim_interface.get_simulation_results().lyt.get_dot_tag({58, 20, 1}) == fiction::sidb::dot_tag::NORMAL);
@@ -181,6 +184,32 @@ TEST_CASE("Test if reading, simulating, and creating a result-file works for Clu
     check_simulation_xml(sim_interface);
 
     CHECK(std::filesystem::exists(fmt::format("{}/sim_result_0.xml", TEST_OUTPUT_PATH)));
+}
+
+TEST_CASE("Exact engines preserve base 3 and reject invalid bases before narrowing", "[interface]")
+{
+    using fiction::sidb::simulation::engine;
+    for (const auto simulator : {engine::QUICKEXACT, engine::CLUSTERCOMPLETE})
+    {
+        const auto* const plugin = simulator == engine::QUICKEXACT ? "quickexact" : "clustercomplete";
+        CAPTURE(plugin);
+        boost::property_tree::ptree input{};
+        boost::property_tree::read_xml(fmt::format("{}/{}_problem_0.xml", TEST_PATH, plugin), input);
+        const auto input_path  = fmt::format("{}/base_number.xml", TEST_OUTPUT_PATH);
+        const auto output_path = fmt::format("{}/sim_result_0.xml", TEST_OUTPUT_PATH);
+        input.put("siqad.sim_params.base_number", 3);
+        boost::property_tree::write_xml(input_path, input);
+        siqad_plugin_interface simulation{input_path, output_path, false, logger::MSG, simulator};
+        const auto base = simulator == engine::QUICKEXACT ? simulation.get_quickexact_params().sim_params.base :
+                                                            simulation.get_clustercomplete_params().sim_params.base;
+        CHECK(base == 3);
+
+        input.put("siqad.sim_params.base_number", 258);
+        boost::property_tree::write_xml(input_path, input);
+        CHECK_THROWS_AS((siqad_plugin_interface{input_path, output_path, false, logger::MSG, simulator}),
+                        std::invalid_argument);
+        std::filesystem::remove(input_path);
+    }
 }
 
 #endif  // FICTION_ALGLIB_ENABLED

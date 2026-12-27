@@ -50,6 +50,16 @@ jobs:
           toolset: msvc
           arch: x86
 
+      # The Windows 2022 image lacks unzip, which ccache-action uses to install the binary.
+      - name: Install ccache with PowerShell
+        if: inputs.runs-on == 'windows-2022'
+        run: |
+          $zip = "$env:RUNNER_TEMP/ccache.zip"
+          Invoke-WebRequest https://github.com/ccache/ccache/releases/download/v4.13.6/ccache-4.13.6-windows-x86_64.zip -OutFile $zip
+          if ((Get-FileHash $zip).Hash -ne '3d7cebb05850ad704e197b3f1d3f0f924ab6c9fdfc561578e146184fe9d89380') { throw 'ccache SHA-256 mismatch' }
+          Expand-Archive $zip $env:RUNNER_TEMP
+          Add-Content $env:GITHUB_PATH "$env:RUNNER_TEMP/ccache-4.13.6-windows-x86_64"
+
       - name: Setup ccache
         uses: hendrikmuhs/ccache-action@f09c25b45002a07be2955cbe52e8cee55643f89d # v1.2.24
         with:
