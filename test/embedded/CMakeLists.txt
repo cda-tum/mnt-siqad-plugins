@@ -3,6 +3,7 @@ project(siqad_parent LANGUAGES CXX)
 
 # SiQAD builds the plugins from a C++17 parent project.
 set(CMAKE_CXX_STANDARD 17)
+set(SIQAD_PLUGINS_ROOT sqplugins)
 enable_testing()
 add_subdirectory(../.. mnt-siqad-plugins)
 

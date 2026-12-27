@@ -86,3 +86,16 @@ jobs:
       - name: Test
         working-directory: build_release
         run: ctest -C Release --verbose --output-on-failure --repeat until-pass:3 --parallel 4
+
+      - name: Check the SiQAD parent installation
+        if: inputs.compiler == 'g++-13'
+        working-directory: build_release
+        run: |
+          cmake --install . --prefix "$PWD/stage"
+          for engine in quicksim quickexact clustercomplete; do
+            test -x "stage/sqplugins/$engine/$engine"
+            test -s "stage/sqplugins/$engine/$engine.physeng"
+            test -s "stage/sqplugins/$engine/logo-mnt.png"
+          done
+          test ! -d stage/include
+          test ! -d stage/lib
