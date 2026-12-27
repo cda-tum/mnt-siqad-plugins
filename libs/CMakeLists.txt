@@ -1,7 +1,7 @@
 add_library(mnt-siqad-plugins-dependencies INTERFACE)
 
 # Fetch fiction, siqadconn, and Catch2.
-include(${CMAKE_SOURCE_DIR}/cmake/Dependencies.cmake)
+include("${PROJECT_SOURCE_DIR}/cmake/Dependencies.cmake")
 
 find_package(Boost 1.70.0 REQUIRED)
 message(STATUS "Boost libraries have been found: ${Boost_VERSION}")

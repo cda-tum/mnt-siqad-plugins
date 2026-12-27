@@ -69,8 +69,10 @@ jobs:
         working-directory: build_release
         env:
           COMPILER: ${{ inputs.compiler }}
+          # Exercise the SiQAD parent build in one existing matrix job.
+          SOURCE_DIR: ${{ inputs.compiler == 'g++-13' && '../test/embedded' || '..' }}
         run: >
-          cmake ..
+          cmake "$SOURCE_DIR"
           -DCMAKE_CXX_COMPILER="$COMPILER"
           -DCMAKE_BUILD_TYPE=Release
           -DMNT_SIQAD_PLUGINS_TEST=ON

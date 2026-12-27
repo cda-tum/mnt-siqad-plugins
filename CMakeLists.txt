@@ -1,10 +1,16 @@
 cmake_minimum_required(VERSION 3.26...4.2)
 
-# fiction requires C++20.
-if(NOT DEFINED CMAKE_CXX_STANDARD)
+project(
+  mnt-siqad-plugins
+  VERSION 0.2.0
+  LANGUAGES CXX C)
+
+# Use C++20 locally when SiQAD builds the plugins from a C++17 parent.
+if(NOT DEFINED CMAKE_CXX_STANDARD OR CMAKE_CXX_STANDARD LESS 20)
+  if(PROJECT_IS_TOP_LEVEL AND DEFINED CMAKE_CXX_STANDARD)
+    message(FATAL_ERROR "mnt-siqad-plugins requires C++20 or newer")
+  endif()
   set(CMAKE_CXX_STANDARD 20)
-elseif(CMAKE_CXX_STANDARD LESS 20)
-  message(FATAL_ERROR "mnt-siqad-plugins requires C++20 or newer")
 endif()
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
@@ -17,11 +23,6 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # compiler version. This project uses no C++20 modules, and CI images don't
 # always ship a matching `clang-scan-deps`, so disable it.
 set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
-
-project(
-  mnt-siqad-plugins
-  VERSION 0.2.0
-  LANGUAGES CXX C)
 
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/PreventInSourceBuilds.cmake)
 
