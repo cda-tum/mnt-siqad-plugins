@@ -32,8 +32,8 @@ include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/StandardProjectSettings.cmake)
 # Add the include directory
 add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/include)
 
-# Add external libraries folder
-add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/libs)
+# Link the dependencies without installing their development files into SiQAD.
+add_subdirectory(libs EXCLUDE_FROM_ALL)
 
 # Add the plugins folder
 add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/plugins)
