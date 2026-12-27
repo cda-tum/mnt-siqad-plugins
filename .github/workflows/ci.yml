@@ -32,7 +32,7 @@ jobs:
   # One job per OS and compiler. The caller job's name is the group its checks appear
   # under, so it stays a short label and deliberately does not mention the matrix —
   # GitHub appends the entry itself, and the called job spells it out:
-  # `🐧 Test (ubuntu-24.04, g++-13) / 🐧 ubuntu-24.04 g++-13`.
+  # `🐧 Test (ubuntu-26.04, g++-13) / 🐧 ubuntu-26.04 g++-13`.
   cpp-tests-ubuntu:
     name: 🐧 Test
     permissions:
@@ -42,25 +42,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # The ends of each compiler family and one point in between, not every version.
-        # g++-11 on 22.04 is the oldest combination we support.
+        runs-on: [ubuntu-26.04]
+        compiler: [g++-13, g++-14, g++-15, clang++-20, clang++-21, clang++-22]
         include:
-          - runs-on: ubuntu-22.04
-            compiler: g++-11
-          - runs-on: ubuntu-24.04
-            compiler: g++-13
-          - runs-on: ubuntu-24.04
-            compiler: g++-14
-          - runs-on: ubuntu-24.04
-            compiler: clang++-18
-          - runs-on: ubuntu-24.04
-            compiler: clang++-19
-          - runs-on: ubuntu-24.04
+          - runs-on: ubuntu-26.04-arm
             compiler: clang++-20
-          - runs-on: ubuntu-24.04-arm
-            compiler: clang++-19
-          - runs-on: ubuntu-24.04-arm
-            compiler: clang++-20
+          - runs-on: ubuntu-26.04-arm
+            compiler: clang++-22
     uses: ./.github/workflows/cpp-tests-ubuntu.yml
     with:
       runs-on: ${{ matrix.runs-on }}
@@ -72,16 +60,10 @@ jobs:
       contents: read # required to check out the repository
     needs: change-detection
     if: fromJSON(needs.change-detection.outputs.run-cpp-tests)
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - runs-on: macos-26
-            compiler: clang++
     uses: ./.github/workflows/cpp-tests-macos.yml
     with:
-      runs-on: ${{ matrix.runs-on }}
-      compiler: ${{ matrix.compiler }}
+      runs-on: macos-26
+      compiler: clang++
 
   cpp-tests-windows:
     name: 🪟 Test
@@ -92,18 +74,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runs-on: [windows-2022, windows-2025]
         toolset: [v143, ClangCL]
-        include:
-          - runs-on: windows-2022
-            generator: "Visual Studio 17 2022"
-          - runs-on: windows-2025
-            generator: "Visual Studio 18 2026"
     uses: ./.github/workflows/cpp-tests-windows.yml
     with:
-      runs-on: ${{ matrix.runs-on }}
+      runs-on: windows-2025
       toolset: ${{ matrix.toolset }}
-      generator: ${{ matrix.generator }}
+      generator: "Visual Studio 18 2026"
 
   cpp-linter:
     name: 🚨 Lint

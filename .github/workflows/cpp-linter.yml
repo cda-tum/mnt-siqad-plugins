@@ -16,7 +16,7 @@ defaults:
 jobs:
   cpp-linter:
     name: 🚨 Clang-Tidy & Clang-Format
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: read # required to check out the repository
       pull-requests: write # required to post/update the clang-tidy thread comment on the PR
