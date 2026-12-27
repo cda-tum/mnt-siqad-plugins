@@ -2,46 +2,52 @@ name-template: "v$RESOLVED_VERSION (not yet released)"
 tag-template: "v$RESOLVED_VERSION"
 categories:
   - title: "✨ Features and Enhancements"
-    labels:
-      - "enhancement"
-      - "cli"
+    when:
+      labels:
+        - "enhancement"
+        - "cli"
   - title: "⚡️ Performance"
-    labels:
-      - "performance"
+    when:
+      labels:
+        - "performance"
   - title: "🐛 Bug Fixes"
-    labels:
-      - "bug"
-      - "compiler issue"
-      - "small fix"
+    when:
+      labels:
+        - "bug"
+        - "compiler issue"
+        - "small fix"
   - title: "📝 Documentation"
-    labels:
-      - "documentation"
+    when:
+      labels:
+        - "documentation"
   - title: "✅ Testing"
-    labels:
-      - "test"
+    when:
+      labels:
+        - "test"
   - title: "👷 CI"
-    labels:
-      - "github_actions"
+    when:
+      labels:
+        - "github_actions"
   - title: "⬆️ Dependencies"
     collapse-after: 5
-    labels:
-      - "dependencies"
-      - "build_system"
-change-template: "- $TITLE @$AUTHOR (#$NUMBER)"
+    when:
+      labels:
+        - "dependencies"
+        - "build_system"
+  - type: version-resolver
+    semver-increment: major
+    when:
+      label: major
+  - type: version-resolver
+    semver-increment: minor
+    when:
+      label: minor
+  - type: version-resolver
+    semver-increment: patch
+change-template: "- $CHANGE_TITLE $CHANGE_AUTHORS ($CHANGE_REFERENCE)"
 change-title-escapes: '\<*&'
-version-resolver:
-  major:
-    labels:
-      - "major"
-  minor:
-    labels:
-      - "minor"
-  patch:
-    labels:
-      - "patch"
-  default: patch
 autolabeler:
-  - label: "dependencies"
+  - labels: ["dependencies"]
     title:
       - "/update pre-commit hooks/i"
 footer: |
