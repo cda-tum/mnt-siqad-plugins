@@ -55,6 +55,10 @@ to estimate the ground state.
 
 ## Simulators
 
+For _QuickExact_ and _ClusterComplete_, set `base_number` to `2` or `3` in the SiQAD problem file.
+Both plugins reject other values before simulation. _QuickSim_ always uses two charge states.
+The exported XML uses `state_count="3"` for compatibility with the SiQAD viewer.
+
 ### _ClusterComplete_
 
 _ClusterComplete_ is an exact simulator,
@@ -98,7 +102,7 @@ layout.
 
 ## Quick Start
 
-All you need is a `git` client, CMake 3.23 or newer, the [`Boost`](https://www.boost.org/) libraries, and a C++20 compiler.
+All you need is a `git` client, CMake 3.26 or newer, the [`Boost`](https://www.boost.org/) libraries, and a C++20 compiler.
 
 Use Boost 1.70 or newer. On Ubuntu, install `libboost-all-dev` and `libtbb-dev`. On macOS, use `brew install boost`.
 If CMake cannot find Boost, add `-DCMAKE_PREFIX_PATH=/path/to/boost` to the configure command.

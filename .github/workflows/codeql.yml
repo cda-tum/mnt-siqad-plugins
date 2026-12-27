@@ -16,7 +16,7 @@ defaults:
 jobs:
   analyze:
     name: 📝 Analyze
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       actions: read # required by github/codeql-action/init to check the workflow run
       contents: read # required to check out the repository
@@ -38,7 +38,7 @@ jobs:
       - name: Setup ccache
         uses: hendrikmuhs/ccache-action@f09c25b45002a07be2955cbe52e8cee55643f89d # v1.2.24
         with:
-          key: "codeql-ubuntu-24.04"
+          key: "codeql-ubuntu-26.04"
           variant: ccache
           save: ${{ github.ref == 'refs/heads/main' }}
           max-size: 10G

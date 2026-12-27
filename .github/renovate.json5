@@ -27,12 +27,11 @@
         "cmake/Dependencies.cmake"
       ],
       matchStrings: [
-        "set\\(\\s*FICTION_REV\\s+(?<currentDigest>[0-9a-f]{40})"
+        "set\\(\\s*FICTION_REV\\s+(?<currentDigest>[0-9a-f]{40})\\s+#\\s*v(?<currentValue>[0-9.]+)"
       ],
       depNameTemplate: "cda-tum/fiction",
-      packageNameTemplate: "https://github.com/cda-tum/fiction",
-      currentValueTemplate: "main",
-      datasourceTemplate: "git-refs",
+      packageNameTemplate: "cda-tum/fiction",
+      datasourceTemplate: "github-tags",
     },
     {
       customType: "regex",
