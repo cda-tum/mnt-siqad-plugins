@@ -16,6 +16,7 @@
 #include <fiction/technology/sidb/simulation/engines/clustercomplete.hpp>
 #include <fiction/technology/sidb/simulation/engines/quickexact.hpp>
 #include <fiction/technology/sidb/simulation/engines/quicksim.hpp>
+#include <fiction/technology/sidb/simulation/result.hpp>
 #include <fiction/utils/math/math_utils.hpp>
 
 #include <fmt/format.h>
@@ -44,6 +45,7 @@ class siqad_plugin_interface
      * @param verbose Enable SiQADConnector messages.
      * @param log_l Logging verbosity.
      * @param engine Simulation engine to invoke.
+     * @throws std::invalid_argument if an exact engine receives a base other than 2 or 3.
      * @throws std::out_of_range if a lattice basis index is not 0 or 1.
      */
     siqad_plugin_interface(const std::string_view& t_in_path, const std::string_view& t_out_path,
@@ -203,8 +205,17 @@ class siqad_plugin_interface
 
         try
         {
-            // variables: physical
-            fiction::sidb::model::simulation_parameters params{};
+            // QuickSim always uses two states. Its result records the base supplied by the caller.
+            fiction::sidb::model::simulation_parameters params{2};
+            if (simulation_engine != fiction::sidb::simulation::engine::QUICKSIM)
+            {
+                const auto base = sqconn->getParameter("base_number");
+                if (base != "2" && base != "3")
+                {
+                    throw std::invalid_argument("SiQAD base_number must be 2 or 3");
+                }
+                params.base = base == "2" ? 2 : 3;
+            }
             params.mu_minus = std::stod(sqconn->getParameter("muzm"));
 
             params.epsilon_r = fiction::utils::math::round_to_n_decimal_places(std::stod(sqconn->getParameter("eps_r")),
@@ -215,8 +226,7 @@ class siqad_plugin_interface
 
             if (simulation_engine == fiction::sidb::simulation::engine::QUICKEXACT)
             {
-                params.base                  = static_cast<uint8_t>(std::stoi(sqconn->getParameter("base_number")));
-                quickexact_params.sim_params = params;
+                quickexact_params.sim_params       = params;
                 quickexact_params.global_potential = fiction::utils::math::round_to_n_decimal_places(
                     std::stod(sqconn->getParameter("glob_pot")), 6);  // round to six digits
                 if (std::stoi(sqconn->getParameter("autodetection")) == 1)
@@ -250,7 +260,6 @@ class siqad_plugin_interface
 #if (FICTION_ALGLIB_ENABLED)
             else if (simulation_engine == fiction::sidb::simulation::engine::CLUSTERCOMPLETE)
             {
-                params.base = static_cast<uint8_t>(std::stoi(sqconn->getParameter("base_number")));
                 clustercomplete_params.sim_params       = params;
                 clustercomplete_params.global_potential = fiction::utils::math::round_to_n_decimal_places(
                     std::stod(sqconn->getParameter("glob_pot")), 6);  // round to six digits
